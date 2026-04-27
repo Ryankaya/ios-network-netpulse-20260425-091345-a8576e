@@ -1,0 +1,37 @@
+name: NetPulse
+options:
+  bundleIdPrefix: com.ryankaya
+  deploymentTarget:
+    iOS: "16.2"
+  xcodeVersion: "15.0"
+targets:
+  NetPulse:
+    type: application
+    platform: iOS
+    sources:
+      - NetPulse
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryankaya.netpulse
+        SWIFT_VERSION: 5.9
+        TARGETED_DEVICE_FAMILY: "1,2"
+        DEVELOPMENT_TEAM: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: NetPulse/Info.plist
+      properties:
+        NSLocalNetworkUsageDescription: "NetPulse uses local network access to discover Bonjour services on your network."
+        NSBonjourServices:
+          - _netpulse._tcp
+          - _http._tcp
+          - _ssh._tcp
+          - _ftp._tcp
+          - _smb._tcp
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    entitlements:
+      path: NetPulse/NetPulse.entitlements
